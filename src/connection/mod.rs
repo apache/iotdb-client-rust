@@ -291,7 +291,7 @@ fn tls_channel(
 
 #[cfg(feature = "tls")]
 fn tls_client_config(tls: &TlsOptions) -> Result<Arc<ClientConfig>> {
-    let provider = Arc::new(rustls::crypto::ring::default_provider());
+    let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
     let extra_roots = match &tls.ca_cert_path {
         Some(path) => load_certificates(path, "CA certificate")?,
         None => Vec::new(),
@@ -613,7 +613,7 @@ mod tls_tests {
     }
 
     fn server_config(require_client_auth: bool) -> Arc<rustls::ServerConfig> {
-        let provider = Arc::new(rustls::crypto::ring::default_provider());
+        let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
         let builder = rustls::ServerConfig::builder_with_provider(Arc::clone(&provider))
             .with_safe_default_protocol_versions()
             .expect("protocol versions");

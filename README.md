@@ -184,9 +184,9 @@ let config = SessionConfig { enable_rpc_compression: true, ..Default::default() 
 It must match the **server** setting `dn_rpc_thrift_compression_enable` (default `false`). The server speaks exactly one protocol — there is no per-connection negotiation, so a mismatch in either direction fails at the first RPC with a transport error.
 
 **TLS** is behind the `tls` cargo feature. It uses [`rustls`](https://crates.io/crates/rustls)
-with the `ring` crypto provider and supports TLS 1.2/1.3. Server certificates are
-verified consistently with rustls/WebPKI on every platform. The native trust roots
-are loaded with [`rustls-native-certs`](https://crates.io/crates/rustls-native-certs),
+with the `aws-lc-rs` crypto provider and supports TLS 1.2/1.3. Server certificates
+are verified consistently with rustls/WebPKI on every platform. The native trust
+roots are loaded with [`rustls-native-certs`](https://crates.io/crates/rustls-native-certs),
 and a CA supplied through `ca_cert_path` is added to those roots.
 
 ```toml
